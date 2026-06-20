@@ -1,0 +1,8 @@
+your-project-root/
+├── CLAUDE.md
+└── .claudecode/
+    └── skills/
+        ├── spec-architect.md
+        ├── systematic-debug.md
+        ├── tdd-enforcer.md
+        └── karpathy-guard.md

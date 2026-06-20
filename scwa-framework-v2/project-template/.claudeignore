@@ -1,0 +1,70 @@
+# .claudeignore — SCWA Context Control
+# Location: <project-root>/.claudeignore
+# Controls what Claude Code sees. Less context = better focus = cheaper sessions.
+
+# Dependencies — never needed
+node_modules/
+vendor/
+.pnp/
+.pnp.js
+
+# Build output — read source, not compiled output
+dist/
+build/
+out/
+.next/
+.nuxt/
+coverage/
+
+# Environment and secrets — never expose
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+secrets/
+config/production.yml
+config/staging.yml
+
+# Logs — noise
+*.log
+logs/
+npm-debug.log*
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Git internals
+.git/
+
+# IDE config
+.vscode/
+.idea/
+*.iml
+
+# Temporary files
+tmp/
+temp/
+.tmp/
+*.tmp
+
+# Lock files (unless debugging dependency issues)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Large data files
+*.csv
+*.json.gz
+data/seeds/large/
+
+# Test snapshots (let Claude read test files but not snapshot noise)
+**/__snapshots__/
+
+# Migration history (Claude reads current schema, not every migration)
+# Comment this out if you need Claude to review a specific migration
+database/migrations/applied/
