@@ -36,9 +36,9 @@ if [[ "$TOOL_NAME" == "write_file" || "$TOOL_NAME" == "str_replace_based_edit_to
   fi
 fi
 
-# ─── MONEY TYPE GUARD (advisory) ──────────────────────────────────────────────
+# ─── MONEY TYPE GUARD (Hard Block) ───────────────────────────────────────────
 # Warn if writing JS/TS with float arithmetic on monetary variable names
-if [[ "$TOOL_NAME" == "write_file" || "$TOOL_NAME" == "str_replace_based_edit_tool" ]]; then
+if [[ "$TOOL_NAME" == "write_file" || "$TOOL_NAME" == "str_replace_based_edit_tool" || "$TOOL_NAME" == "create_file" ]]; then
   if echo "$TOOL_INPUT" | python3 -c "
 import sys, json, re
 d = json.load(sys.stdin)
@@ -47,8 +47,10 @@ money_names = re.search(r'(amount|wage|salary|gross|net|tax|deduction|garnish)',
 float_ops = re.search(r'(Math\.(round|floor|ceil)|parseFloat|\.toFixed|Number\()', content)
 sys.exit(0 if (money_names and float_ops) else 1)
 " 2>/dev/null; then
-    echo "[SCWA] ⚠️  WARNING: Float arithmetic detected on monetary variable." >&2
+    echo "[SCWA] ⛔ FATAL: Float arithmetic detected on monetary variable." >&2
     echo "[SCWA] ARCH-005: Use Decimal.js for all monetary calculations." >&2
+    echo "[SCWA] Action blocked. Rewrite the snippet using Decimal.js and try again." >&2
+    exit 1
   fi
 fi
 

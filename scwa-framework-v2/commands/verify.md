@@ -25,6 +25,7 @@ SPEC CRITERIA:
 
 TESTS:
 [ ] All unit tests passing
+[ ] TDD Gate: Every modified logic file in `TASKS.md` (e.g. .ts) has an accompanying modified test file (e.g. .test.ts). If NOT, verification FAILS.
 [ ] All integration tests passing
 [ ] Regression tests passing (if bug fix)
 [ ] No test was modified to make it pass (tdd-enforcer rule)

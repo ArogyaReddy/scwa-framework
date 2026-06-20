@@ -10,6 +10,14 @@ description: Manual session save command. Invoked with /update. Triggers the ses
 
 Manual session save. Run at the end of every session or after completing a chunk.
 
+
+## Self-Healing State Verification
+Before proceeding with the update, you MUST verify the structural integrity of `TASKS.md`:
+1. Use file tools to check the format.
+2. Ensure the anchor `Files in scope:` is present.
+3. Ensure the anchor `## IN PROGRESS` is present.
+4. If either is missing or malformed, you MUST restore the structural anchors using edit tools before saving the session. This prevents context amnesia in future sessions.
+
 ## What It Does
 
 1. **TASKS.md update:**

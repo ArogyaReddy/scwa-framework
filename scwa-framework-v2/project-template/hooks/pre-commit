@@ -1,0 +1,31 @@
+#!/bin/bash
+# SCWA TDD Gate: Enforce that logic changes have accompanying test modifications
+# Install: This should be symlinked or copied to .git/hooks/pre-commit
+
+# Get a list of all files staged for this commit Let's do your earlier approach pre-commit hooks assuming when claude has access to git
+STAGED_FILES=$(git diff --cached --name-only)
+HAS_LOGIC=false
+HAS_TEST=false
+
+for FILE in $STAGED_FILES; do
+  # Check if any source files are modified (assume .js, .ts, .jsx, .tsx, .py, .go, etc. Update as needed for your stack)
+  # Here we look for .ts and .js files that are NOT test files.
+  if [[ "$FILE" =~ \.ts$|\.js$ ]] && [[ ! "$FILE" =~ \.test\.|\.spec\. ]]; then
+    HAS_LOGIC=true
+  fi
+  # Check if any test files are modified
+  if [[ "$FILE" =~ \.test\.|\.spec\. ]]; then
+    HAS_TEST=true
+  fi
+done
+
+# If logic was changed but no tests were changed, reject the commit.
+if [ "$HAS_LOGIC" = true ] && [ "$HAS_TEST" = false ]; then
+  echo "[SCWA] ⛔ FATAL TDD Gate Check Failed" >&2
+  echo "[SCWA] You are attempting to commit source code modifications without accompanying test files." >&2
+  echo "[SCWA] Every logic change must include an updated or new test file (.test.ts or .spec.ts)." >&2
+  echo "[SCWA] Write a test, stage it, and try your commit again." >&2
+  exit 1
+fi
+
+exit 0
